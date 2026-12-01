@@ -1,7 +1,7 @@
 1. Create custom number class
     a. Handle trailing 0s in addition
     b. Handle trailing 0s in subtraction
-    c. Write test cases for subtraction
+    c. Write test cases for subtraction (mostly done)
     d. Handle negative numbers
     e. Implement multiplication
     f. Implement division
