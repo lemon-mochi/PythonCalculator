@@ -5,6 +5,12 @@ The challenge: For this small project, I will not be using any LLMs or coding ag
 # Technologies used
 I am currently using python's tkinter. This is built-in and does not require any installation. I am using `Python3.14`.
 
+# Test cases
+To run tests,
+```
+python3 -m pytest
+```
+
 # Problems
 ```
 TypeError: can only concatenate str (not "int") to str
