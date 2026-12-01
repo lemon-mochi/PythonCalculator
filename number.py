@@ -96,3 +96,24 @@ def sub_nums(one: Number, two: Number) -> Number:
     )
 
     return ret
+
+def mult_nums(one: Number, two: Number) -> Number:
+    result_as_int = one.as_int * two.as_int
+
+    digits = extract_digits(result_as_int)
+
+    # the index of the period is the length of the number 
+    # minus the number of digits after the period
+    total_digits_after_period = (
+        one.digits_after_period + two.digits_after_period
+    )
+    period_idx = len(digits) - total_digits_after_period - 1
+
+    ret = Number.set_values(
+        value=digits,
+        period_idx=period_idx,
+        digits_after_period=total_digits_after_period,
+        as_int=result_as_int
+    )
+
+    return ret
