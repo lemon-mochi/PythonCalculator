@@ -74,22 +74,24 @@ def add_nums(one: Number, two: Number) -> Number:
 # sometimes, the digits at the end and to the right of the period will be 0.
 # I will to handle that case by removing the trailing 0s.
 def sub_nums(one: Number, two: Number) -> Number:
+    more_digits = max(one.digits_after_period, two.digits_after_period)
     for _ in range(two.digits_after_period - one.digits_after_period):
         one.add_digit(0)
 
     for _ in range(one.digits_after_period - two.digits_after_period):
-        two.one_digit(0)
+        two.add_digit(0)
 
     result_as_int = one.as_int - two.as_int
 
     digits = extract_digits(result_as_int)
 
-    period_idx = len(digits) - two.digits_after_period
+
+    period_idx = len(digits) - more_digits - 1
 
     ret = Number.set_values(
         value=digits,
         period_idx=period_idx,
-        digits_after_period=two.digits_after_period,
+        digits_after_period=more_digits,
         as_int=result_as_int
     )
 
