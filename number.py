@@ -1,3 +1,4 @@
+# this does not yet work with negative numbers.
 class Number:
     def __init__(self):
         self.value = []
@@ -9,6 +10,7 @@ class Number:
     def __init__(self, value, period_idx, digits_after_period, as_int):
         self.value = value
         self.period_idx = period_idx
+        self.period_set = True
         self.digits_after_period = digits_after_period
         self.as_int = as_int
 
@@ -32,13 +34,14 @@ class Number:
 def extract_digits(num: int) -> list:
     digits = []
 
-    while result_as_int > 0:
-        digits.append(result_as_int % 10)  # Extracts the last digit
-        result_as_int //= 10               # Removes the last digit
+    while add_nums > 0:
+        digits.append(num % 10)  # Extracts the last digit
+        num //= 10               # Removes the last digit
 
     return digits.reverse()  # Reverses list to restore original order
 
-
+# sometimes, the digits at the end and to the right of the period will be 0.
+# I will to handle that case by removing the trailing 0s.
 def add_nums(one: Number, two: Number) -> Number:
     if (one.digits_after_period > two.digits_after_period):
         temp = one
@@ -46,7 +49,7 @@ def add_nums(one: Number, two: Number) -> Number:
         two = temp
 
     for _ in range(two.digits_after_period - one.digits_after_period):
-        one.value.add_digit(0)
+        one.add_digit(0)
 
     result_as_int = one.as_int + two.as_int
 
@@ -65,4 +68,26 @@ def add_nums(one: Number, two: Number) -> Number:
 
     return ret
 
-# def sub_nums(one: Number, two: Number) -> Number:
+# sometimes, the digits at the end and to the right of the period will be 0.
+# I will to handle that case by removing the trailing 0s.
+def sub_nums(one: Number, two: Number) -> Number:
+    for _ in range(two.digits_after_period - one.digits_after_period):
+        one.add_digit(0)
+
+    for _ in range(one.digits_after_period - two.digits_after_period):
+        two.one_digit(0)
+
+    result_as_int = one.as_int - two.as_int
+
+    digits = extract_digits(result_as_int)
+
+    period_idx = len(digits) - two.digits_after_period
+
+    ret = Number(
+        value=digits,
+        period_idx=period_idx,
+        digits_after_period=two.digits_after_period,
+        as_int=result_as_int
+    )
+
+    return ret    
