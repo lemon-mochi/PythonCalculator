@@ -7,12 +7,14 @@ class Number:
         self.digits_after_period = 0
         self.as_int = None
 
-    def __init__(self, value, period_idx, digits_after_period, as_int):
+    @classmethod
+    def set_values(self, value, period_idx, digits_after_period, as_int):
         self.value = value
         self.period_idx = period_idx
         self.period_set = True
         self.digits_after_period = digits_after_period
         self.as_int = as_int
+        return self
 
     def add_digit(self, digit):
         self.value.append(digit)
@@ -34,11 +36,12 @@ class Number:
 def extract_digits(num: int) -> list:
     digits = []
 
-    while add_nums > 0:
+    while num > 0:
         digits.append(num % 10)  # Extracts the last digit
         num //= 10               # Removes the last digit
 
-    return digits.reverse()  # Reverses list to restore original order
+    digits.reverse()
+    return digits  # Reverses list to restore original order
 
 # sometimes, the digits at the end and to the right of the period will be 0.
 # I will to handle that case by removing the trailing 0s.
@@ -57,9 +60,9 @@ def add_nums(one: Number, two: Number) -> Number:
 
     # the index of the period is the length of the number 
     # minus the number of digits after the period
-    period_idx = len(digits) - two.digits_after_period
+    period_idx = len(digits) - two.digits_after_period - 1
 
-    ret = Number(
+    ret = Number.set_values(
         value=digits,
         period_idx=period_idx,
         digits_after_period=two.digits_after_period,
@@ -83,11 +86,11 @@ def sub_nums(one: Number, two: Number) -> Number:
 
     period_idx = len(digits) - two.digits_after_period
 
-    ret = Number(
+    ret = Number.set_values(
         value=digits,
         period_idx=period_idx,
         digits_after_period=two.digits_after_period,
         as_int=result_as_int
     )
 
-    return ret    
+    return ret
