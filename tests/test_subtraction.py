@@ -1,6 +1,7 @@
 import pytest
 from number import Number, sub_nums
 
+
 def test_sub_two_int():
     first = Number()
     first.add_digit(1)

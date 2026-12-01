@@ -1,6 +1,7 @@
 import pytest
 from number import Number, add_nums
 
+
 def test_add_integers():
     first = Number()
     first.add_digit(1)
