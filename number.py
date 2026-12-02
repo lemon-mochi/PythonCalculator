@@ -7,6 +7,7 @@ class Number:
         self.digits_after_period = 0
         self.as_int = None
         self.as_str = None
+        self.is_negative = False
 
     @classmethod
     def set_values(self, value, period_idx, digits_after_period, as_int):
@@ -17,6 +18,11 @@ class Number:
         self.as_int = as_int
         self.as_str = ""
 
+        if as_int >= 0:
+            self.is_negative = False
+        else:
+            self.is_negative = True
+
         # remove trailing 0s
         while self.digits_after_period > 0 and self.value[-1] == 0:
             del self.value[-1]
@@ -25,15 +31,18 @@ class Number:
 
         # construct as_str
         i = 0
-        while (i <= self.period_idx):
+        if self.is_negative:
+            self.as_str += "-"
+
+        while i <= self.period_idx:
             self.as_str += str(self.value[i])
             i += 1
 
-        if (self.digits_after_period > 0):
+        if self.digits_after_period > 0:
             self.as_str += "."
 
         j = 0
-        while (j < self.digits_after_period):
+        while j < self.digits_after_period:
             self.as_str += str(self.value[i])
             j += 1
             i += 1
@@ -42,6 +51,10 @@ class Number:
 
     def add_digit(self, digit):
         self.value.append(digit)
+
+        if self.is_negative:
+            digit = -digit
+
         if not self.period_set:
             self.period_idx += 1
         else:
@@ -62,7 +75,17 @@ class Number:
         else:
             self.as_str += "."
 
+    def negate(self):
+        # this must be called while value is still empty
+        if len(self.value) != 0:
+            return
+
+        self.is_negative = True
+
+
 def extract_digits(num: int) -> list:
+    if num < 0:
+        num = -num
     digits = []
 
     while num > 0:
@@ -171,12 +194,22 @@ def div_nums(one: Number, two: Number) -> Number:
     for _ in range(one.digits_after_period - two.digits_after_period):
         two.add_digit(0)
 
+    if one.is_negative:
+        one.as_int = -one.as_int
+    if two.is_negative:
+        two.as_int = -two.as_int
+
+    total_is_neg = one.is_negative ^ two.is_negative
+
     result_as_list, period_idx, digits_after_period = long_div(one.as_int, two.as_int)
 
     result_as_int = result_as_list[0]
     for i in range(1, len(result_as_list)):
         result_as_int *= 10
         result_as_int += result_as_list[i]
+
+    if total_is_neg:
+        result_as_int = -result_as_int
 
     ret = Number.set_values(
         value=result_as_list,
