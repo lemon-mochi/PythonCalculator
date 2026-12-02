@@ -6,6 +6,7 @@ class Number:
         self.period_set = False
         self.digits_after_period = 0
         self.as_int = None
+        self.as_str = None
 
     @classmethod
     def set_values(self, value, period_idx, digits_after_period, as_int):
@@ -14,12 +15,28 @@ class Number:
         self.period_set = True
         self.digits_after_period = digits_after_period
         self.as_int = as_int
+        self.as_str = ""
 
         # remove trailing 0s
         while self.digits_after_period > 0 and self.value[-1] == 0:
             del self.value[-1]
             self.digits_after_period -= 1
             self.as_int /= 10
+
+        # construct as_str
+        i = 0
+        while (i <= self.period_idx):
+            self.as_str += str(self.value[i])
+            i += 1
+
+        if (self.digits_after_period > 0):
+            self.as_str += "."
+
+        j = 0
+        while (j < self.digits_after_period):
+            self.as_str += str(self.value[i])
+            j += 1
+            i += 1
 
         return self
 
@@ -32,13 +49,18 @@ class Number:
 
         if self.as_int is None:
             self.as_int = digit
+            self.as_str = str(digit)
         else:
             self.as_int *= 10
             self.as_int += digit
+            self.as_str += str(digit)
 
     def add_period(self):
         self.period_set = True
-
+        if not self.as_str:
+            self.as_str = "0."
+        else:
+            self.as_str += "."
 
 def extract_digits(num: int) -> list:
     digits = []
