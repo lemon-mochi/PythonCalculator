@@ -1,12 +1,13 @@
 import tkinter as tk
+from number import *
 
 
 class Calculator:
 
-    def update_text_box(self, string):
+    def update_text_box(self, num):
         self.text_box.config(state=tk.NORMAL)
         self.text_box.delete("1.0", tk.END)
-        self.text_box.insert("1.0", f"{string}")
+        self.text_box.insert("1.0", f"{num.as_str}")
         self.text_box.config(state="disabled")
 
     def clear(self):
@@ -24,18 +25,18 @@ class Calculator:
         if self.selected_command is None:
             # still working on first number
             if self.first is None:
-                self.first = value
+                self.first = Number()
+                self.first.add_digit(value)
             else:
-                self.first *= 10
-                self.first += value
+                self.first.add_digit(value)
             self.update_text_box(self.first)
         else:
             # move to second value
             if self.second is None:
-                self.second = value
+                self.second = Number()
+                self.second.add_digit(value)
             else:
-                self.second *= 10
-                self.second += value
+                self.second.add_digit(value)
             self.update_text_box(self.second)
 
     def calculate(self):
@@ -56,26 +57,34 @@ class Calculator:
             return
 
         if self.selected_command == "+":
-            self.result = str(self.first + self.second)
+            self.result = add_nums(self.first, self.second)
             self.first = self.result
             self.second = None
 
         elif self.selected_command == "-":
-            self.result = str(self.first + self.second)
+            self.result = sub_nums(self.first, self.second)
             self.first = self.result
             self.second = None
 
         elif self.selected_command == "*":
-            self.result = str(self.first * self.second)
+            self.result = mult_nums(self.first, self.second)
             self.first = self.result
             self.second = None
 
         else:
-            self.result = str(self.first / self.second)
+            self.result = div_nums(self.first, self.second)
             self.first = self.result
             self.second = None
 
         self.update_text_box(self.result)
+
+    def set_period(self):
+        if self.selected_command is None:
+            # still working on first number
+            self.first.add_period()
+        else:
+            # moved on to second number
+            self.second.add_period()
 
     def __init__(self):
         self.first = None
@@ -107,6 +116,7 @@ class Calculator:
         times_button = tk.Button(self.root, text="*", command=lambda: self.command("*"))
         div_button = tk.Button(self.root, text="/", command=lambda: self.command("/"))
         equal_button = tk.Button(self.root, text="=", command=lambda: self.calculate())
+        period_button = tk.Button(self.root, text=".", command=lambda: self.set_period())
         clear_button = tk.Button(self.root, text="CE", command=lambda: self.clear())
 
         plus_button.pack()
@@ -114,4 +124,5 @@ class Calculator:
         times_button.pack()
         div_button.pack()
         equal_button.pack()
+        period_button.pack()
         clear_button.pack()
