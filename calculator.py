@@ -16,15 +16,14 @@ class Calculator:
         self.result = None
         self.update_text_box("")
 
-
     def command(self, symbol):
         self.selected_command = symbol
 
     def add_val(self, value):
 
-        if (self.selected_command is None):
+        if self.selected_command is None:
             # still working on first number
-            if (self.first is None):
+            if self.first is None:
                 self.first = value
             else:
                 self.first *= 10
@@ -32,7 +31,7 @@ class Calculator:
             self.update_text_box(self.first)
         else:
             # move to second value
-            if (self.second is None):
+            if self.second is None:
                 self.second = value
             else:
                 self.second *= 10
@@ -78,7 +77,6 @@ class Calculator:
 
         self.update_text_box(self.result)
 
-
     def __init__(self):
         self.first = None
         self.second = None
@@ -99,13 +97,10 @@ class Calculator:
 
         for i in range(10):
             button = tk.Button(
-                self.root,
-                text=f"{i}",
-                command=lambda x=i: self.add_val(x)
+                self.root, text=f"{i}", command=lambda x=i: self.add_val(x)
             )
             button.pack()
             buttons.append(button)
-
 
         plus_button = tk.Button(self.root, text="+", command=lambda: self.command("+"))
         minus_button = tk.Button(self.root, text="-", command=lambda: self.command("-"))
