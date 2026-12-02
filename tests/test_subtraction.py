@@ -17,6 +17,7 @@ def test_sub_two_int():
     assert res.digits_after_period == 0
     assert res.as_int == 14
 
+
 def test_sub_dec_from_int():
     first = Number()
     first.add_digit(1)
@@ -34,6 +35,7 @@ def test_sub_dec_from_int():
     assert res.digits_after_period == 1
     assert res.as_int == 136
 
+
 def test_sub_int_from_dec():
     first = Number()
     first.add_digit(1)
@@ -50,6 +52,7 @@ def test_sub_int_from_dec():
     assert res.period_idx == 0
     assert res.digits_after_period == 1
     assert res.as_int == 79
+
 
 def test_sub_dec_from_dec():
     first = Number()
@@ -70,6 +73,7 @@ def test_sub_dec_from_dec():
     assert res.period_idx == 1
     assert res.digits_after_period == 2
     assert res.as_int == 1443
+
 
 def test_sub_trailing_zero():
     first = Number()
@@ -92,6 +96,7 @@ def test_sub_trailing_zero():
     assert res.period_idx == 1
     assert res.digits_after_period == 0
     assert res.as_int == 41
+
 
 def test_sub_trailing_zero_two():
     first = Number()

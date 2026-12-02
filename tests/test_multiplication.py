@@ -18,6 +18,7 @@ def test_mult_integers():
     assert res.digits_after_period == 0
     assert res.as_int == 225
 
+
 def test_mult_int_dec():
     first = Number()
     first.add_digit(1)
@@ -35,6 +36,7 @@ def test_mult_int_dec():
     assert res.period_idx == 2
     assert res.digits_after_period == 1
     assert res.as_int == 2355
+
 
 def test_mult_two_dec():
     first = Number()
@@ -55,6 +57,7 @@ def test_mult_two_dec():
     assert res.period_idx == 2
     assert res.digits_after_period == 2
     assert res.as_int == 24963
+
 
 def test_mult_trailing_zero():
     first = Number()

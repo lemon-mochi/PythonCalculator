@@ -18,6 +18,7 @@ def test_add_integers():
     assert res.digits_after_period == 0
     assert res.as_int == 30
 
+
 def test_add_decimal():
     first = Number()
     first.add_digit(1)
@@ -38,6 +39,7 @@ def test_add_decimal():
     assert res.digits_after_period == 1
     assert res.as_int == 465
 
+
 def test_add_int_and_dec():
     first = Number()
     first.add_digit(1)
@@ -55,6 +57,7 @@ def test_add_int_and_dec():
     assert res.period_idx == 1
     assert res.digits_after_period == 1
     assert res.as_int == 492
+
 
 def test_add_dec_diff_nums():
     first = Number()
@@ -77,6 +80,7 @@ def test_add_dec_diff_nums():
     assert res.digits_after_period == 2
     assert res.as_int == 4969
 
+
 def test_add_digits_incr():
     first = Number()
     first.add_digit(7)
@@ -97,6 +101,7 @@ def test_add_digits_incr():
     assert res.period_idx == 2
     assert res.digits_after_period == 2
     assert res.as_int == 10969
+
 
 # next, I will implement what happens when you end up with trailing 0s after the period.
 def test_add_trailing_zero():
