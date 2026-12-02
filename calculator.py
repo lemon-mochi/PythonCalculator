@@ -98,7 +98,7 @@ class Calculator:
         self.root.columnconfigure(0, weight=1)
 
         top_frame = tk.Frame(self.root)
-        top_frame.pack()        
+        top_frame.pack()
 
         self.text_box = tk.Text(top_frame, height=5, width=40)
         self.text_box.insert("1.0", "")
@@ -111,9 +111,7 @@ class Calculator:
         bottom_frame = tk.Frame(self.root)
         bottom_frame.pack()
 
-        button = tk.Button(
-            bottom_frame, text="0", command=lambda x=0: self.add_val(x)
-        )
+        button = tk.Button(bottom_frame, text="0", command=lambda x=0: self.add_val(x))
 
         button.grid(row=3, column=0, sticky="w")
 
@@ -121,18 +119,28 @@ class Calculator:
             button = tk.Button(
                 bottom_frame, text=f"{i}", command=lambda x=i: self.add_val(x)
             )
-            button.grid(row=(i-1)//3, column=(i-1)%3, sticky="w")
+            button.grid(row=(i - 1) // 3, column=(i - 1) % 3, sticky="w")
             buttons.append(button)
 
-        
-
-        plus_button = tk.Button(bottom_frame, text="+", command=lambda: self.command("+"))
-        minus_button = tk.Button(bottom_frame, text="-", command=lambda: self.command("-"))
-        times_button = tk.Button(bottom_frame, text="*", command=lambda: self.command("*"))
-        div_button = tk.Button(bottom_frame, text="/", command=lambda: self.command("/"))
-        period_button = tk.Button(bottom_frame, text=".", command=lambda: self.set_period())
+        plus_button = tk.Button(
+            bottom_frame, text="+", command=lambda: self.command("+")
+        )
+        minus_button = tk.Button(
+            bottom_frame, text="-", command=lambda: self.command("-")
+        )
+        times_button = tk.Button(
+            bottom_frame, text="*", command=lambda: self.command("*")
+        )
+        div_button = tk.Button(
+            bottom_frame, text="/", command=lambda: self.command("/")
+        )
+        period_button = tk.Button(
+            bottom_frame, text=".", command=lambda: self.set_period()
+        )
         clear_button = tk.Button(bottom_frame, text="CE", command=lambda: self.clear())
-        equal_button = tk.Button(bottom_frame, text="=", command=lambda: self.calculate())
+        equal_button = tk.Button(
+            bottom_frame, text="=", command=lambda: self.calculate()
+        )
 
         plus_button.grid(row=3, column=1, sticky="w")
         minus_button.grid(row=3, column=2, sticky="w")
