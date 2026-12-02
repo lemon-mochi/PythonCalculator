@@ -14,6 +14,15 @@ class Number:
         self.period_set = True
         self.digits_after_period = digits_after_period
         self.as_int = as_int
+
+        # remove trailing 0s
+        while (
+            self.digits_after_period > 0 and self.value[-1] == 0
+        ):
+            del self.value[-1]
+            self.digits_after_period -= 1
+            self.as_int /= 10
+
         return self
 
     def add_digit(self, digit):
@@ -43,8 +52,6 @@ def extract_digits(num: int) -> list:
     digits.reverse()
     return digits  # Reverses list to restore original order
 
-# sometimes, the digits at the end and to the right of the period will be 0.
-# I will to handle that case by removing the trailing 0s.
 def add_nums(one: Number, two: Number) -> Number:
     if (one.digits_after_period > two.digits_after_period):
         temp = one
@@ -71,8 +78,6 @@ def add_nums(one: Number, two: Number) -> Number:
 
     return ret
 
-# sometimes, the digits at the end and to the right of the period will be 0.
-# I will to handle that case by removing the trailing 0s.
 def sub_nums(one: Number, two: Number) -> Number:
     more_digits = max(one.digits_after_period, two.digits_after_period)
     for _ in range(two.digits_after_period - one.digits_after_period):
@@ -117,3 +122,4 @@ def mult_nums(one: Number, two: Number) -> Number:
     )
 
     return ret
+
