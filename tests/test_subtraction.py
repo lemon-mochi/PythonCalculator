@@ -70,3 +70,47 @@ def test_sub_dec_from_dec():
     assert res.period_idx == 1
     assert res.digits_after_period == 2
     assert res.as_int == 1443
+
+def test_sub_trailing_zero():
+    first = Number()
+    first.add_digit(7)
+    first.add_digit(5)
+    first.add_period()
+    first.add_digit(4)
+    first.add_digit(9)
+
+    second = Number()
+    second.add_digit(3)
+    second.add_digit(4)
+    second.add_period()
+    second.add_digit(4)
+    second.add_digit(9)
+
+    # 75.49 - 34.49 = 41
+    res = sub_nums(first, second)
+    assert res.value is not None
+    assert res.period_idx == 1
+    assert res.digits_after_period == 0
+    assert res.as_int == 41
+
+def test_sub_trailing_zero_two():
+    first = Number()
+    first.add_digit(7)
+    first.add_digit(5)
+    first.add_period()
+    first.add_digit(4)
+    first.add_digit(9)
+
+    second = Number()
+    second.add_digit(3)
+    second.add_digit(4)
+    second.add_period()
+    second.add_digit(2)
+    second.add_digit(9)
+
+    # 75.49 - 34.29 = 41.2
+    res = sub_nums(first, second)
+    assert res.value is not None
+    assert res.period_idx == 1
+    assert res.digits_after_period == 1
+    assert res.as_int == 412

@@ -55,3 +55,23 @@ def test_mult_two_dec():
     assert res.period_idx == 2
     assert res.digits_after_period == 2
     assert res.as_int == 24963
+
+def test_mult_trailing_zero():
+    first = Number()
+    first.add_digit(1)
+    first.add_digit(5)
+    first.add_period()
+    first.add_digit(5)
+
+    second = Number()
+    second.add_digit(1)
+    second.add_digit(2)
+    second.add_period()
+    second.add_digit(0)
+
+    # 15.5 * 12 = 186
+    res = mult_nums(first, second)
+    assert res.value is not None
+    assert res.period_idx == 2
+    assert res.digits_after_period == 0
+    assert res.as_int == 186

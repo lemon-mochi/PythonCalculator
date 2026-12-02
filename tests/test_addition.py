@@ -99,8 +99,7 @@ def test_add_digits_incr():
     assert res.as_int == 10969
 
 # next, I will implement what happens when you end up with trailing 0s after the period.
-"""
-def teset_trailing_zero():
+def test_add_trailing_zero():
     first = Number()
     first.add_digit(7)
     first.add_digit(5)
@@ -120,5 +119,4 @@ def teset_trailing_zero():
     assert res.value is not None
     assert res.period_idx == 2
     assert res.digits_after_period == 0
-    assert res.as_int == 110  
-"""
+    assert res.as_int == 110
