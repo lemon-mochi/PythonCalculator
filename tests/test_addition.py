@@ -125,3 +125,28 @@ def test_add_trailing_zero():
     assert res.period_idx == 2
     assert res.digits_after_period == 0
     assert res.as_int == 110
+
+
+def test_add_neg_int():
+    first = Number()
+    first.negate()
+    first.add_digit(7)
+    first.add_digit(5)
+    first.add_period()
+    first.add_digit(4)
+    first.add_digit(9)
+
+    second = Number()
+    second.add_digit(3)
+    second.add_digit(4)
+    second.add_period()
+    second.add_digit(5)
+    second.add_digit(1)
+
+    # -75.49 + 34.51 = -40.98
+    res = add_nums(first, second)
+    assert res.value is not None
+    assert res.period_idx == 1
+    assert res.digits_after_period == 2
+    assert res.as_int == -4098
+    assert res.is_negative == True

@@ -78,3 +78,26 @@ def test_mult_trailing_zero():
     assert res.period_idx == 2
     assert res.digits_after_period == 0
     assert res.as_int == 186
+
+
+def test_mult_neg():
+    first = Number()
+    first.negate()
+    first.add_digit(1)
+    first.add_digit(5)
+    first.add_period()
+    first.add_digit(5)
+
+    second = Number()
+    second.add_digit(1)
+    second.add_digit(2)
+    second.add_period()
+    second.add_digit(0)
+
+    # -15.5 * 12 = 186
+    res = mult_nums(first, second)
+    assert res.value is not None
+    assert res.period_idx == 2
+    assert res.digits_after_period == 0
+    assert res.as_int == -186
+    assert res.is_negative == True

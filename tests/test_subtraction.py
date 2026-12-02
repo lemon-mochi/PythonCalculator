@@ -119,3 +119,27 @@ def test_sub_trailing_zero_two():
     assert res.period_idx == 1
     assert res.digits_after_period == 1
     assert res.as_int == 412
+
+
+def test_sub_neg():
+    first = Number()
+    first.add_digit(7)
+    first.add_digit(5)
+    first.add_period()
+    first.add_digit(4)
+    first.add_digit(9)
+
+    second = Number()
+    second.add_digit(9)
+    second.add_digit(4)
+    second.add_period()
+    second.add_digit(2)
+    second.add_digit(9)
+
+    # 75.49 - 97.29 = -21.8
+    res = sub_nums(first, second)
+    assert res.value is not None
+    assert res.period_idx == 1
+    assert res.digits_after_period == 1
+    assert res.as_int == -188
+    assert res.is_negative == True
