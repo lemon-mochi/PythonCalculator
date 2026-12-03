@@ -37,6 +37,25 @@ class Calculator:
             self.second.add_digit(value)
             self.update_text_box(self.second.as_str)
 
+    def negate(self):
+        if self.selected_command is None:
+            # still working on first number
+            if self.first is None:
+                # negative symbol must be first
+                self.first = Number()
+                self.first.negate()
+
+            self.update_text_box(self.first.as_str)
+
+        else:
+            # move to second value
+            if self.second is None:
+                # negative symbol must be first
+                self.second = Number()
+                self.second.negate()
+
+            self.update_text_box(self.second.as_str)
+
     def calculate(self):
         if self.selected_command is None:
             if self.first is None:
@@ -116,7 +135,12 @@ class Calculator:
 
         button = tk.Button(bottom_frame, text="0", command=lambda x=0: self.add_val(x))
 
-        button.grid(row=3, column=0, sticky="w")
+        button.grid(
+            row=3,
+            column=0,
+            columnspan=2,
+            sticky="ew"
+        )
 
         for i in range(1, 10):
             button = tk.Button(
@@ -140,15 +164,19 @@ class Calculator:
         period_button = tk.Button(
             bottom_frame, text=".", command=lambda: self.set_period()
         )
+        negate_button = tk.Button(
+            bottom_frame, text="(-)", command=lambda: self.negate()
+        )
         clear_button = tk.Button(bottom_frame, text="CE", command=lambda: self.clear())
         equal_button = tk.Button(
             bottom_frame, text="=", command=lambda: self.calculate()
         )
 
-        plus_button.grid(row=3, column=1, sticky="w")
-        minus_button.grid(row=3, column=2, sticky="w")
-        times_button.grid(row=4, column=0, sticky="w")
-        div_button.grid(row=4, column=1, sticky="w")
-        period_button.grid(row=4, column=2, sticky="w")
-        clear_button.grid(row=5, column=0, sticky="w")
-        equal_button.grid(row=5, column=1, columnspan=2, sticky="ew")
+        plus_button.grid(row=0, column=3, sticky="w")
+        minus_button.grid(row=1, column=3, sticky="w")
+        times_button.grid(row=2, column=3, sticky="w")
+        div_button.grid(row=3, column=3, sticky="w")
+        period_button.grid(row=3, column=2, sticky="w")
+        negate_button.grid(row=4, column=0, sticky="w")
+        clear_button.grid(row=4, column=1, sticky="w")
+        equal_button.grid(row=4, column=2, columnspan=2, sticky="ew")
