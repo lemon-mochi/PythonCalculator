@@ -4,10 +4,10 @@ from number import *
 
 class Calculator:
 
-    def update_text_box(self, num):
+    def update_text_box(self, str):
         self.text_box.config(state=tk.NORMAL)
         self.text_box.delete("1.0", tk.END)
-        self.text_box.insert("1.0", f"{num.as_str}")
+        self.text_box.insert("1.0", f"{str}")
         self.text_box.config(state="disabled")
 
     def clear(self):
@@ -26,34 +26,31 @@ class Calculator:
             # still working on first number
             if self.first is None:
                 self.first = Number()
-                self.first.add_digit(value)
-            else:
-                self.first.add_digit(value)
-            self.update_text_box(self.first)
+
+            self.first.add_digit(value)
+            self.update_text_box(self.first.as_str)
         else:
             # move to second value
             if self.second is None:
                 self.second = Number()
-                self.second.add_digit(value)
-            else:
-                self.second.add_digit(value)
-            self.update_text_box(self.second)
+            
+            self.second.add_digit(value)
+            self.update_text_box(self.second.as_str)
 
     def calculate(self):
         if self.selected_command is None:
             if self.first is None:
                 self.clear()
-                self.result = "Error"
-                self.update_text_box(self.result)
+                self.update_text_box("Error")
                 return
             else:
-                self.result = str(self.first)
-                self.update_text_box(self.result)
+                self.result = self.first
+                self.update_text_box(self.result.as_str)
                 return
 
         if self.second is None:
             self.clear()
-            self.result = "Error"
+            self.update_text_box("Error")
             return
 
         if self.selected_command == "+":
@@ -76,15 +73,21 @@ class Calculator:
             self.first = self.result
             self.second = None
 
-        self.update_text_box(self.result)
+        self.update_text_box(self.result.as_str)
 
     def set_period(self):
         if self.selected_command is None:
             # still working on first number
+            if self.first is None:
+                self.first = Number()
             self.first.add_period()
+            self.update_text_box(self.first.as_str)
         else:
             # moved on to second number
+            if self.second is None:
+                self.second = Number()
             self.second.add_period()
+            self.update_text_box(self.second.as_str)
 
     def __init__(self):
         self.first = None
