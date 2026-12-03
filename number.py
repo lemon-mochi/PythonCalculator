@@ -69,9 +69,13 @@ class Number:
             self.as_str += str(digit)
 
     def add_period(self):
+        if self.period_set:
+            # cannot have multiple decimal points
+            return
         self.period_set = True
         if not self.as_str:
             self.as_str = "0."
+            self.as_int = 0
         else:
             self.as_str += "."
 
@@ -133,14 +137,20 @@ def sub_nums(one: Number, two: Number) -> Number:
 
     result_as_int = one.as_int - two.as_int
 
-    digits = extract_digits(result_as_int)
+    if result_as_int == 0:
+        digits = [0]
+        period_idx = 0
+        digits_after_period = 0
 
-    period_idx = len(digits) - more_digits - 1
+    else:
+        digits = extract_digits(result_as_int)
+        period_idx = len(digits) - more_digits - 1
+        digits_after_period = more_digits
 
     ret = Number.set_values(
         value=digits,
         period_idx=period_idx,
-        digits_after_period=more_digits,
+        digits_after_period=digits_after_period,
         as_int=result_as_int,
     )
 

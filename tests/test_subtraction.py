@@ -143,3 +143,22 @@ def test_sub_neg():
     assert res.digits_after_period == 1
     assert res.as_int == -188
     assert res.is_negative == True
+
+def test_sub_equal_zero():
+    first = Number()
+    first.add_period()
+    first.add_digit(8)
+    first.add_digit(9)
+
+    second = Number()
+    second.add_period()
+    second.add_digit(8)
+    second.add_digit(9)
+
+    # 0.89 - 0.89 = 0
+    res = sub_nums(first, second)
+    assert res.value is not None
+    assert res.period_idx == 0
+    assert res.digits_after_period == 0
+    assert res.as_int == 0
+    assert res.is_negative == False
