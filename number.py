@@ -6,7 +6,7 @@ class Number:
         self.period_set = False
         self.digits_after_period = 0
         self.as_int = None
-        self.as_str = None
+        self.as_str = ""
         self.is_negative = False
 
     @classmethod
@@ -52,20 +52,23 @@ class Number:
     def add_digit(self, digit):
         self.value.append(digit)
 
-        if self.is_negative:
-            digit = -digit
-
         if not self.period_set:
             self.period_idx += 1
         else:
             self.digits_after_period += 1
 
         if self.as_int is None:
-            self.as_int = digit
-            self.as_str = str(digit)
+            if self.is_negative:
+                self.as_int = -digit
+            else:
+                self.as_int = digit
+            self.as_str += str(digit)
         else:
             self.as_int *= 10
-            self.as_int += digit
+            if self.is_negative:
+                self.as_int -= digit
+            else:
+                self.as_int += digit
             self.as_str += str(digit)
 
     def add_period(self):
@@ -85,6 +88,7 @@ class Number:
             return
 
         self.is_negative = True
+        self.as_str = "-"
 
 
 def extract_digits(num: int) -> list:
