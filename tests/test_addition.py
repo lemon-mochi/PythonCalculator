@@ -152,6 +152,7 @@ def test_add_neg_int():
     assert res.as_int == -4098
     assert res.is_negative == True
 
+
 def test_neg_and_pos():
     first = Number()
     first.negate()
@@ -168,4 +169,4 @@ def test_neg_and_pos():
     assert res.period_idx == 1
     assert res.digits_after_period == 0
     assert res.as_int == -11
-    assert res.is_negative == True    
+    assert res.is_negative == True

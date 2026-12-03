@@ -144,6 +144,7 @@ def test_sub_neg():
     assert res.as_int == -188
     assert res.is_negative == True
 
+
 def test_sub_equal_zero():
     first = Number()
     first.add_period()

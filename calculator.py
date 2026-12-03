@@ -33,7 +33,7 @@ class Calculator:
             # move to second value
             if self.second is None:
                 self.second = Number()
-            
+
             self.second.add_digit(value)
             self.update_text_box(self.second.as_str)
 
@@ -135,12 +135,7 @@ class Calculator:
 
         button = tk.Button(bottom_frame, text="0", command=lambda x=0: self.add_val(x))
 
-        button.grid(
-            row=3,
-            column=0,
-            columnspan=2,
-            sticky="ew"
-        )
+        button.grid(row=3, column=0, columnspan=2, sticky="ew")
 
         for i in range(1, 10):
             button = tk.Button(
