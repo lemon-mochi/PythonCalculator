@@ -2,6 +2,7 @@ import pytest
 from number import Number
 from functions import and_nums
 
+
 def test_and_integers():
     first = Number()
     first.add_digit(1)
@@ -17,6 +18,7 @@ def test_and_integers():
     assert res.period_idx == 1
     assert res.digits_after_period == 0
     assert res.as_int == 15
+
 
 def test_and_integers():
     first = Number()
