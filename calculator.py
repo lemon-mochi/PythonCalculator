@@ -122,6 +122,11 @@ class Calculator:
         top_frame = tk.Frame(self.root)
         top_frame.pack()
 
+        self.info = tk.Text(top_frame, height=5, width=40)
+        self.info.insert("1.0", "Only one operation at a time is supported")
+        self.info.config(state="disabled")
+        self.info.pack(padx=10, pady=10)        
+
         self.text_box = tk.Text(top_frame, height=5, width=40)
         self.text_box.insert("1.0", "")
         self.text_box.config(state="disabled")
