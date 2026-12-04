@@ -1,5 +1,6 @@
 import pytest
-from number import Number, mult_nums
+from number import Number
+from functions import mult_nums
 
 
 def test_mult_integers():

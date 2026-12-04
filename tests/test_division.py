@@ -1,5 +1,6 @@
 import pytest
-from number import Number, div_nums
+from number import Number
+from functions import div_nums
 
 
 def test_div_integers():

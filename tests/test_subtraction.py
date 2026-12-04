@@ -1,5 +1,6 @@
 import pytest
-from number import Number, sub_nums
+from number import Number
+from functions import sub_nums
 
 
 def test_sub_two_int():

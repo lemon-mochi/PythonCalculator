@@ -1,5 +1,6 @@
 import pytest
-from number import Number, add_nums
+from number import Number
+from functions import add_nums
 
 
 def test_add_integers():
