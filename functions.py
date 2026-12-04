@@ -1,5 +1,6 @@
 from number import Number
 
+
 def extract_digits(num: int) -> list:
     if num < 0:
         num = -num
@@ -143,13 +144,14 @@ def div_nums(one: Number, two: Number) -> Number:
 
     return ret
 
+
 def power_nums(one: Number, two: Number) -> Number:
     if two.digits_after_period > 0:
         raise ValueError("Power must be an integer")
     if two.is_negative == True:
         raise ValueError("Power must be positive")
 
-    result_as_int = one.as_int ** two.as_int
+    result_as_int = one.as_int**two.as_int
 
     digits_after_period = one.digits_after_period * two.as_int
     print(digits_after_period)
@@ -158,9 +160,9 @@ def power_nums(one: Number, two: Number) -> Number:
 
     ret = Number.set_values(
         value=digits,
-        period_idx=len(digits)-digits_after_period - 1,
+        period_idx=len(digits) - digits_after_period - 1,
         digits_after_period=digits_after_period,
-        as_int=result_as_int
+        as_int=result_as_int,
     )
 
     return ret

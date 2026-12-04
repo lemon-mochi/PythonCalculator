@@ -2,6 +2,7 @@ import pytest
 from number import Number
 from functions import power_nums
 
+
 def test_power_int():
     first = Number()
     first.add_digit(1)
@@ -35,6 +36,7 @@ def test_power_decimal():
     assert res.digits_after_period == 2
     assert res.as_int == 15625
 
+
 def test_power_decimal_2():
     first = Number()
     first.add_digit(1)
@@ -48,6 +50,6 @@ def test_power_decimal_2():
     # 17.5 ** 8 = 8796388244.62890625
     res = power_nums(first, second)
     assert res.value is not None
-    assert res.period_idx == 9 
+    assert res.period_idx == 9
     assert res.digits_after_period == 8
     assert res.as_int == 879638824462890625

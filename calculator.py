@@ -124,9 +124,12 @@ class Calculator:
         top_frame.pack()
 
         self.info = tk.Text(top_frame, height=5, width=40)
-        self.info.insert("1.0", "Only one operation at a time is supported")
+        self.info.insert(
+            "1.0",
+            "Only one operation at a time is supported. ** is for power, while ^ is for bitwise XOR. For **, the power value only supports integers.",
+        )
         self.info.config(state="disabled")
-        self.info.pack(padx=10, pady=10)        
+        self.info.pack(padx=10, pady=10)
 
         self.text_box = tk.Text(top_frame, height=5, width=40)
         self.text_box.insert("1.0", "")
@@ -162,7 +165,7 @@ class Calculator:
         div_button = tk.Button(
             bottom_frame, text="/", command=lambda: self.command("/")
         )
-        
+
         # power_button = tk.Button(
         #     bottom_frame, text="**", command=lambda: self.command("^")
         # )
