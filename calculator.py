@@ -1,5 +1,6 @@
 import tkinter as tk
-from number import *
+from number import Number
+from functions import *
 
 
 class Calculator:
@@ -87,7 +88,7 @@ class Calculator:
             self.first = self.result
             self.second = None
 
-        else:
+        elif self.selected_command == "/":
             self.result = div_nums(self.first, self.second)
             self.first = self.result
             self.second = None
@@ -161,6 +162,20 @@ class Calculator:
         div_button = tk.Button(
             bottom_frame, text="/", command=lambda: self.command("/")
         )
+        
+        # power_button = tk.Button(
+        #     bottom_frame, text="**", command=lambda: self.command("^")
+        # )
+        # and_button = tk.Button(
+        #     bottom_frame, text="&", command=lambda: self.command("&")
+        # )
+        # or_button = tk.Button(
+        #     bottom_frame, text="|", command=lambda: self.command("|")
+        # )
+        # xor_button = tk.Button(
+        #     bottom_frame, text="^", command=lambda: self.command("^")
+        # )
+
         period_button = tk.Button(
             bottom_frame, text=".", command=lambda: self.set_period()
         )
