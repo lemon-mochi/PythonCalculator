@@ -3,7 +3,7 @@ from number import Number
 from functions import or_nums
 
 
-def test_and_integers():
+def test_or_integers():
     first = Number()
     first.add_digit(1)
     first.add_digit(5)
@@ -20,7 +20,7 @@ def test_and_integers():
     assert res.as_int == 15
 
 
-def test_and_integers():
+def test_or_integers_2():
     first = Number()
     first.add_digit(1)
     first.add_digit(5)

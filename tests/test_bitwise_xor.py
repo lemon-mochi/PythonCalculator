@@ -3,7 +3,7 @@ from number import Number
 from functions import xor_nums
 
 
-def test_and_integers():
+def test_xor_integers():
     first = Number()
     first.add_digit(1)
     first.add_digit(5)
@@ -20,7 +20,7 @@ def test_and_integers():
     assert res.as_int == 0
 
 
-def test_and_integers():
+def test_xor_integers2():
     first = Number()
     first.add_digit(1)
     first.add_digit(5)
