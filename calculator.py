@@ -75,24 +75,30 @@ class Calculator:
 
         if self.selected_command == "+":
             self.result = add_nums(self.first, self.second)
-            self.first = self.result
-            self.second = None
 
         elif self.selected_command == "-":
             self.result = sub_nums(self.first, self.second)
-            self.first = self.result
-            self.second = None
 
         elif self.selected_command == "*":
             self.result = mult_nums(self.first, self.second)
-            self.first = self.result
-            self.second = None
 
         elif self.selected_command == "/":
             self.result = div_nums(self.first, self.second)
-            self.first = self.result
-            self.second = None
 
+        elif self.selected_command == "**":
+            self.result = power_nums(self.first, self.second)
+
+        elif self.selected_command == "&":
+            self.result = and_nums(self.first, self.second)
+
+        elif self.selected_command == "|":
+            self.result = or_nums(self.first, self.second)
+
+        elif self.selected_command == "^":
+            self.result = xor_nums(self.first, self.second)
+
+        self.first = self.result
+        self.second = None            
         self.update_text_box(self.result.as_str)
 
     def set_period(self):
@@ -166,18 +172,18 @@ class Calculator:
             bottom_frame, text="/", command=lambda: self.command("/")
         )
 
-        # power_button = tk.Button(
-        #     bottom_frame, text="**", command=lambda: self.command("^")
-        # )
-        # and_button = tk.Button(
-        #     bottom_frame, text="&", command=lambda: self.command("&")
-        # )
-        # or_button = tk.Button(
-        #     bottom_frame, text="|", command=lambda: self.command("|")
-        # )
-        # xor_button = tk.Button(
-        #     bottom_frame, text="^", command=lambda: self.command("^")
-        # )
+        power_button = tk.Button(
+            bottom_frame, text="**", command=lambda: self.command("**")
+        )
+        and_button = tk.Button(
+            bottom_frame, text="&", command=lambda: self.command("&")
+        )
+        or_button = tk.Button(
+            bottom_frame, text="|", command=lambda: self.command("|")
+        )
+        xor_button = tk.Button(
+            bottom_frame, text="^", command=lambda: self.command("^")
+        )
 
         period_button = tk.Button(
             bottom_frame, text=".", command=lambda: self.set_period()
@@ -198,3 +204,7 @@ class Calculator:
         negate_button.grid(row=4, column=0, sticky="w")
         clear_button.grid(row=4, column=1, sticky="w")
         equal_button.grid(row=4, column=2, columnspan=2, sticky="ew")
+        power_button.grid(row=0, column=4, sticky="w")
+        and_button.grid(row=1, column=4, sticky="w")
+        or_button.grid(row=2, column=4, sticky="w")
+        xor_button.grid(row=3, column=4, sticky="w")
