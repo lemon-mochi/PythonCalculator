@@ -98,7 +98,7 @@ class Calculator:
             self.result = xor_nums(self.first, self.second)
 
         self.first = self.result
-        self.second = None            
+        self.second = None
         self.update_text_box(self.result.as_str)
 
     def set_period(self):
@@ -178,9 +178,7 @@ class Calculator:
         and_button = tk.Button(
             bottom_frame, text="&", command=lambda: self.command("&")
         )
-        or_button = tk.Button(
-            bottom_frame, text="|", command=lambda: self.command("|")
-        )
+        or_button = tk.Button(bottom_frame, text="|", command=lambda: self.command("|"))
         xor_button = tk.Button(
             bottom_frame, text="^", command=lambda: self.command("^")
         )
