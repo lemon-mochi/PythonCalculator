@@ -1,6 +1,8 @@
 def extract_digits(num: int) -> list:
     if num < 0:
         num = -num
+    if num == 0:
+        return [0]
     digits = []
 
     while num > 0:
