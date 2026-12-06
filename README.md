@@ -3,7 +3,7 @@ Small calculator project developed using Python.
 The challenge: For this small project, I will not be using any LLMs or coding agents. Everything line will be written by me. I will debug using `print()` statements like old times.
 
 # Technologies used
-I am currently using python's tkinter. This is built-in and does not require any installation. I am using `Python3.14`.
+I am using python's tkinter. This is built-in and does not require any installation. I am using `Python3.14`.
 
 ## Setting up virtual Python environment ##
 I used `Python3.14` for this project.
@@ -30,13 +30,10 @@ python3 main.py
 ```
 
 # Test cases
-To run tests,
-```
+I am using `pytest` for the test cases. To run tests,
+```bash
 python3 -m pytest
 ```
 
-# Problems
-```
-TypeError: can only concatenate str (not "int") to str
-```
-This happens when the number becomes a float.
+# Future work
+Make the power and bitwise operators support more than just positive integer values.
