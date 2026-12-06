@@ -132,9 +132,9 @@ class Calculator:
         self.info = tk.Text(top_frame, height=5, width=40)
         self.info.insert(
             "1.0",
-            "Only one operation at a time is supported. ** is for power," \
-            " while ^ is for bitwise XOR. For **, " \
-            "the power value only supports positive integers. " \
+            "Only one operation at a time is supported. ** is for power,"
+            " while ^ is for bitwise XOR. For **, "
+            "the power value only supports positive integers. "
             "All bitwise operators support positive integers only.",
         )
         self.info.config(state="disabled")

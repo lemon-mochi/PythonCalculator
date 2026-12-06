@@ -161,7 +161,7 @@ def or_nums(one: Number, two: Number) -> Number:
         raise ValueError("Both numbers must be integers")
 
     if one.is_negative or two.is_negative:
-        raise ValueError("Both numbers must be positive")    
+        raise ValueError("Both numbers must be positive")
 
     result_as_int = one.as_int | two.as_int
 
@@ -182,7 +182,7 @@ def xor_nums(one: Number, two: Number) -> Number:
         raise ValueError("Both numbers must be integers")
 
     if one.is_negative or two.is_negative:
-        raise ValueError("Both numbers must be positive")    
+        raise ValueError("Both numbers must be positive")
 
     result_as_int = one.as_int ^ two.as_int
 
