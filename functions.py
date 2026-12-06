@@ -139,6 +139,9 @@ def and_nums(one: Number, two: Number) -> Number:
     if one.digits_after_period > 0 or two.digits_after_period > 0:
         raise ValueError("Both numbers must be integers")
 
+    if one.is_negative or two.is_negative:
+        raise ValueError("Both numbers must be positive")
+
     result_as_int = one.as_int & two.as_int
 
     digits = extract_digits(result_as_int)
@@ -157,6 +160,9 @@ def or_nums(one: Number, two: Number) -> Number:
     if one.digits_after_period > 0 or two.digits_after_period > 0:
         raise ValueError("Both numbers must be integers")
 
+    if one.is_negative or two.is_negative:
+        raise ValueError("Both numbers must be positive")    
+
     result_as_int = one.as_int | two.as_int
 
     digits = extract_digits(result_as_int)
@@ -174,6 +180,9 @@ def or_nums(one: Number, two: Number) -> Number:
 def xor_nums(one: Number, two: Number) -> Number:
     if one.digits_after_period > 0 or two.digits_after_period > 0:
         raise ValueError("Both numbers must be integers")
+
+    if one.is_negative or two.is_negative:
+        raise ValueError("Both numbers must be positive")    
 
     result_as_int = one.as_int ^ two.as_int
 
